@@ -1,7 +1,7 @@
 <?php
 // session_start();
 
-$mysqli = new mysqli('localhost', 'root', '', 'foodshare_db');
+$mysqli = new mysqli('localhost', 'root', '', 'food_donate');
 
 if ($mysqli->connect_error) {
     die("Connection failed: " . $mysqli->connect_error);

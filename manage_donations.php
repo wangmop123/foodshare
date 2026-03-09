@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'admin') {
     exit();
 }
 
-$mysqli = new mysqli('localhost', 'root', '', 'foodshare_db');
+$mysqli = new mysqli('localhost', 'root', '', 'food_donate');
 
 if (isset($_GET['action']) && isset($_GET['id'])) {
     $id = intval($_GET['id']);

@@ -1,7 +1,7 @@
 <?php 
 require_once 'includes/init.php';
-
- require_once 'includes/db.php'; ?>
+require_once 'includes/db.php'; 
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,16 +41,20 @@ require_once 'includes/init.php';
                     $phone = $mysqli->real_escape_string($_POST['phone']);
                     $address = $mysqli->real_escape_string($_POST['address']);
                     
+                    // Prevent admin signup
+                    if($role != 'donor' && $role != 'receiver'){
+                        $role = 'receiver'; // default fallback
+                    }
+
+                    // Check if email already exists
                     $checkEmail = $mysqli->query("SELECT id FROM users WHERE email = '$email'");
                     if ($checkEmail->num_rows > 0) {
                         echo '<div class="message message-error">Email already registered!</div>';
                     } else {
-                        
                         $sql = "INSERT INTO users (name, email, password, role, phone, address, status) 
                                 VALUES ('$name', '$email', '$password', '$role', '$phone', '$address', 'active')";
-                        
                         if ($mysqli->query($sql)) {
-                            echo '<div class="message message-success">Account created successfully! Please login.</div>';
+                            echo '<div class="message message-success">Account created successfully! Please <a href="login.php">login</a>.</div>';
                         } else {
                             echo '<div class="message message-error">Error: ' . $mysqli->error . '</div>';
                         }
